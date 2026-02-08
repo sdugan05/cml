@@ -1,0 +1,13 @@
+train_labels.mat
+train_images.mat
+test_labels.mat
+test_images.mat
+tensor.c
+base.h
+arena.h
+arena.c
+.DS_Store
+src/prng.h
+src/prng.c
+build-debug
+build
