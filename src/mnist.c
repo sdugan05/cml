@@ -288,14 +288,18 @@ matrix* mat_create(mem_arena* arena, u32 rows, u32 cols) {
 }
 
 matrix* mat_load(mem_arena* arena, u32 rows, u32 cols, const char* filename) {
+    // Allocate a matrix with a given size
     matrix* mat = mat_create(arena, rows, cols);
 
+    // Open stream to file in read binary mode
     FILE* f = fopen(filename, "rb");
 
+    // Set file position to end to get size, then back to start for reading
     fseek(f, 0, SEEK_END);
     u64 size = ftell(f);
     fseek(f, 0, SEEK_SET);
 
+    // If the file is larger than the matrix, only read what can fit in the matrix.
     size = MIN(size, sizeof(f32) * rows * cols);
 
     fread(mat->data, 1, size, f);

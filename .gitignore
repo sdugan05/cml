@@ -11,3 +11,5 @@ src/prng.h
 src/prng.c
 build-debug
 build
+data/simple_training_inputs.mat
+data/simple_training_targets.mat
