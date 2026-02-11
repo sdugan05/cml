@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(cml C)
 
+find_package(raylib 3.0 REQUIRED)
+
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -20,6 +22,11 @@ add_executable(
 target_include_directories(tensor PRIVATE src)
 target_link_directories(tensor PRIVATE src)
 target_link_libraries(tensor PRIVATE m)
+
+target_link_libraries(tensor PRIVATE raylib)
+target_link_libraries(tensor PRIVATE "-framework IOKit")
+target_link_libraries(tensor PRIVATE "-framework Cocoa")
+target_link_libraries(tensor PRIVATE "-framework OpenGL")
 
 target_compile_options(
   tensor

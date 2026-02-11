@@ -1,6 +1,8 @@
 #include "tensor.h"
 #include "model.h"
 
+#include <raylib.h>
+
 int main() {
     printf("Saul's Tensor Library\n");
 

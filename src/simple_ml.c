@@ -2,23 +2,14 @@
 #include <stdio.h>
 
 f32 relu(f32 x) {
-
-    printf("Hello from relu\n");
-
     return (x > 0) ? x : LEAKY_RELU_ALPHA * x;
 }
 
 f32 relu_derivative(f32 x) {
-
-    printf("Hello from relu_derivative\n");
-
     return (x > 0) ? 1.0 : LEAKY_RELU_ALPHA;
 }
 
 void init_network(neural_network* net) {
-
-    printf("Hello from init_network\n");
-
     unsigned int seed = (unsigned int)time(NULL) ^ (unsigned int)getpid();
     srand(seed);
 
@@ -38,9 +29,6 @@ void init_network(neural_network* net) {
 }
 
 void forward_propagation(neural_network* net, f32 input[INPUT_SIZE]) {
-
-    printf("Hello from forward_propagation\n");
-
     // Layer 1: Input to Hidden
     for (u64 i = 0; i < HIDDEN_SIZE; i++) {
         // Weighted sum: z = w * x  +  b
@@ -66,9 +54,6 @@ void forward_propagation(neural_network* net, f32 input[INPUT_SIZE]) {
 }
 
 void backward_propagation(neural_network* net, f32 input[INPUT_SIZE], f32 target[OUTPUT_SIZE]) {
-
-    printf("Hello from backward_propagation\n");
-
     // Calculate output layer error
     f32 output_error[OUTPUT_SIZE];
     for (u64 i = 0; i < OUTPUT_SIZE; i++) {
@@ -108,9 +93,6 @@ void backward_propagation(neural_network* net, f32 input[INPUT_SIZE], f32 target
 }
 
 void normalize_data(f32 data[][INPUT_SIZE], u64 num_samples, f32 min[INPUT_SIZE], f32 max[INPUT_SIZE]) {
-
-    printf("Hello from normalize_data\n");
-
     // Find min and max for each feature
     for (u64 j = 0; j < INPUT_SIZE; j++) {
         min[j] = data[0][j];
@@ -129,9 +111,6 @@ void normalize_data(f32 data[][INPUT_SIZE], u64 num_samples, f32 min[INPUT_SIZE]
 }
 
 void train(neural_network* net, f32 inputs[][INPUT_SIZE], f32 targets[][OUTPUT_SIZE], u64 num_samples) {
-
-    printf("Hello from train\n");
-
     for (u32 epoch = 0; epoch < EPOCHS; epoch++) {
         f32 total_loss = 0.0;
 
