@@ -15,3 +15,4 @@ data/simple_training_inputs.mat
 data/simple_training_targets.mat
 '
 a.out
+/.cache/clangd/index
