@@ -1,18 +1,19 @@
-train_labels.mat
-train_images.mat
-test_labels.mat
-test_images.mat
-tensor.c
-base.h
-arena.h
-arena.c
 .DS_Store
-src/prng.h
-src/prng.c
-build-debug
-build
-data/simple_training_inputs.mat
-data/simple_training_targets.mat
-'
+.venv/
+build/
+build-check/
+build-debug/
+compile_commands.json
 a.out
-/.cache/clangd/index
+/.cache/
+
+# Raw datasets are generated locally and intentionally kept out of the repo.
+data/*.mat
+
+# Local refactor scratch files that are not part of the current public build.
+src/arena.c
+src/arena.h
+src/base.h
+src/prng.c
+src/prng.h
+'
